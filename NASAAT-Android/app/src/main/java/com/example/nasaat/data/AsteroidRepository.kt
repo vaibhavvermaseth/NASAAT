@@ -21,6 +21,7 @@ data class Asteroid(
     val perihelionArgDeg: Double,
     val ascNodeDeg: Double,
     val meanAnomalyDeg: Double,
+    val orbitalPeriodDays: Double,
     val closeApproachDate: String,
     val isHazardous: Boolean,
 )
@@ -68,6 +69,9 @@ object AsteroidRepository {
                             perihelionArgDeg = getDouble("perihelion_arg_deg", 0.0),
                             ascNodeDeg = getDouble("asc_node_deg", 0.0),
                             meanAnomalyDeg = getDouble("mean_anomaly_deg", 0.0),
+                            orbitalPeriodDays = getDouble("orbital_period_days", 0.0).let {
+                                if (it > 1.0) it else 365.25 * Math.pow(getDouble("semi_major_axis_au", 1.2).coerceAtLeast(0.2), 1.5)
+                            },
                             closeApproachDate = getStr("close_approach_date", "N/A").ifEmpty { "N/A" },
                             isHazardous = getStr("is_hazardous") == "1",
                         )
